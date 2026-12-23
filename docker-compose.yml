@@ -1,0 +1,29 @@
+# docker-compose.yml
+services:
+  api:
+    build: ./backend
+    ports: ["8000:8000"]
+    env_file: .env
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    ports: ["9090:9090"]
+    volumes:
+      - ./configs/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    ports: ["3001:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+
+---
+# configs/prometheus.yml
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: sageswipe
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["host.docker.internal:8000"]

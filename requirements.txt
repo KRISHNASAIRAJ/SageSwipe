@@ -1,0 +1,42 @@
+# SageSwipe dependencies — Python 3.11+ (tested on 3.13.7)
+# Minimum versions only: exact pins break across Python minor versions.
+# API & config
+fastapi>=0.115.12
+uvicorn[standard]>=0.34.2
+python-multipart>=0.0.20
+pydantic>=2.11.4
+pydantic-settings>=2.9.1
+python-dotenv>=1.1.0
+httpx>=0.28.1
+
+# Data stores
+supabase>=2.15.0
+pinecone>=6.0.2
+
+# LLM & graph
+groq>=0.24.0
+langchain-core>=0.3.63
+langchain-groq>=0.3.4
+langgraph>=0.4.8
+
+# Documents & retrieval
+pdfplumber>=0.11.7
+sentence-transformers>=4.1.0
+torch>=2.7.0
+numpy>=2.2.6
+
+# Deterministic engines & QR
+ortools>=9.12.4544
+opencv-python-headless>=4.12.0.88
+zxing-cpp>=2.3.0
+
+# Observability
+prometheus-client>=0.21.1
+
+# Frontend & quality
+streamlit>=1.45.1
+pandas>=2.2.3
+plotly>=6.1.2
+pytest>=8.3.5
+ruff>=0.11.11
+mypy>=1.15.0

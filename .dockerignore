@@ -1,0 +1,7 @@
+# .dockerignore
+.venv
+.env
+.git
+data/uploads
+__pycache__
+*.pdf

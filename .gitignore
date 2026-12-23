@@ -1,0 +1,13 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# raw PDFs are transient by design
+data/uploads/
+*.pdf
+.DS_Store
+# ad-hoc scratch queries, not part of the project
+/queries.sql
